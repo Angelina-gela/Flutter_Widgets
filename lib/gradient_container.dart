@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'styled_text.dart';
+
+import 'main.dart';
 
 class GradientContainer extends StatelessWidget {
   final Color color1;
@@ -19,7 +20,7 @@ class GradientContainer extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: StyledText('Hello world!'),
+        child: DicePage(),
       ),
     );
   }
