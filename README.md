@@ -1,17 +1,37 @@
-# flutter_widgets_kuznetsova
+# Лабораторная работа №4-5. Flutter: структура UI и компонентный подход
 
-A new Flutter project.
+**ФИО:** Кузнецова Ангелина
+**Группа:** [ИСП-242]
+**Дата сдачи:** [Напиши сегодняшнюю дату]
 
-## Getting Started
+## Что изучили
+1. Как строить UI с помощью дерева виджетов.
+2. Как создавать собственные классы-виджеты (Stateless и Stateful).
+3. Как разбивать код на отдельные файлы для удобства.
+4. Как передавать данные в виджеты через параметры.
+5. Как работать с ресурсами (assets) и добавлять картинки.
 
-This project is a starting point for a Flutter application.
+## Скриншот приложения
+![Скриншот](img/step6_Kuznetsova.png)
 
-A few resources to get you started if this is your first Flutter project:
+## Ссылка на репозиторий
+https://github.com/Angelina-gela/Flutter_Widgets
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Инструкция по запуску
+1. Клонировать репозиторий: `git clone <ссылка>`
+2. Перейти в папку проекта: `cd flutter_widgets_kuznetsova`
+3. Выполнить: `flutter pub get`
+4. Запустить: `flutter run -d chrome`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Ответы на вопросы
+**1. Зачем выносить виджеты в отдельные файлы? Что изменится если держать всё в main.dart?**
+Вынос виджетов в отдельные файлы делает код чище и понятнее. Если держать всё в main.dart, файл станет огромным, в нём будет сложно искать нужные элементы, и код будет труднее переиспользовать в других местах.
+
+**2. Что такое BuildContext? Почему метод build() принимает его как параметр?**
+BuildContext — это объект, который содержит информацию о положении виджета в дереве. Метод build() принимает его, чтобы Flutter знал, куда именно вставлять этот виджет и как его отрисовывать относительно других элементов.
+
+**3. Чем StatelessWidget отличается от StatefulWidget? Приведите пример когда нужен каждый из них.**
+StatelessWidget не хранит состояние и не меняется после создания (например, статичный текст или фон). StatefulWidget может менять своё состояние во время работы (например, кубик, который меняет картинку при нажатии на кнопку).
+
+**4. Почему Random() создаётся на уровне файла, а не внутри rollDice()?**
+Создание Random() на уровне файла (глобально) позволяет создать генератор случайных чисел один раз и использовать его повторно. Если создавать его внутри функции при каждом нажатии, это будет менее эффективно и может привести к повторению чисел.
