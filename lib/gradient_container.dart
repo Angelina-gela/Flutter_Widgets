@@ -1,23 +1,8 @@
 import 'package:flutter/material.dart';
-import 'dart:math';
+import 'dice_roller.dart'; // Импортируем наш кубик
 
-class GradientContainer extends StatefulWidget {
+class GradientContainer extends StatelessWidget {
   const GradientContainer({super.key});
-
-  @override
-  State<GradientContainer> createState() => _GradientContainerState();
-}
-
-class _GradientContainerState extends State<GradientContainer> {
-  var activeDiceImage = 'assets/images/dice-1.png';
-
-  void rollDice() {
-    setState(() {
-      int randomNumber = Random().nextInt(6) + 1;
-      activeDiceImage = 'assets/images/dice-$randomNumber.png';
-      print('Выпало число: $randomNumber');
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,25 +14,8 @@ class _GradientContainerState extends State<GradientContainer> {
           end: Alignment.bottomCenter,
         ),
       ),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              activeDiceImage,
-              width: 300,
-            ),
-            TextButton(
-              onPressed: rollDice,
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.lime,
-                textStyle: const TextStyle(fontSize: 30),
-                padding: const EdgeInsets.only(top: 20),
-              ),
-              child: const Text("Roll Dice"),
-            ),
-          ],
-        ),
+      child: const Center(
+        child: DiceRoller(), // Вызываем кубик
       ),
     );
   }
